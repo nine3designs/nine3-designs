@@ -219,21 +219,6 @@
             o.font = "700 " + big + "px 'Albert Sans', sans-serif";
             o.fillText("NINE3", W / 2, H / 2 - big * 0.22);
 
-            var small = Math.max(24, Math.min(W * 0.046, 42));
-            o.font = "700 " + small + "px 'Albert Sans', sans-serif";
-            var word = "DESIGNS";
-            var gap = small * 0.42;
-            var widths = [], total = 0;
-            for (var i = 0; i < word.length; i++) {
-                widths[i] = o.measureText(word[i]).width;
-                total += widths[i] + (i < word.length - 1 ? gap : 0);
-            }
-            var cx = W / 2 - total / 2;
-            for (var i = 0; i < word.length; i++) {
-                o.fillText(word[i], cx + widths[i] / 2, H / 2 + big * 0.55);
-                cx += widths[i] + gap;
-            }
-
             grab();
 
         }
@@ -270,6 +255,21 @@
                 ctx.beginPath();
                 ctx.arc(x, y, 2.75 * (0.55 + 0.45 * e), 0, 6.283);
                 ctx.fill();
+            }
+            /* DESIGNS sits under the dotted NINE3 as plain text */
+            var bigText = Math.min(W * 0.21, 170);
+            var small = Math.max(24, Math.min(W * 0.046, 42));
+            var fade = Math.min(1, Math.max(0, (t - 1.15) / 0.85));
+            if (fade > 0) {
+                ctx.save();
+                ctx.globalAlpha = fade;
+                ctx.fillStyle = "#F5F1E8";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.font = "700 " + small + "px 'Albert Sans', sans-serif";
+                try { ctx.letterSpacing = (small * 0.42) + "px"; } catch (e) {}
+                ctx.fillText("DESIGNS", W / 2, H / 2 + bigText * 0.55);
+                ctx.restore();
             }
             if (t < 3.2) {
                 requestAnimationFrame(frame);
