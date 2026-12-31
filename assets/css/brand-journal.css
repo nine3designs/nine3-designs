@@ -3472,3 +3472,5 @@ main section.trusted .trusted-copy p{max-width: 420px;
 .journal-hero{padding-top:132px !important;padding-bottom:84px !important;}
 @media (max-width:950px){.journal-hero{padding-top:118px !important;padding-bottom:70px !important;}}
 @media (max-width:650px){.journal-hero{padding-top:104px !important;padding-bottom:60px !important;}}
+
+.journal-back:hover,.journal-back:focus-visible{color:#0F3B40;}
