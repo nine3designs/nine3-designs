@@ -3465,3 +3465,10 @@ main section.trusted .trusted-copy p{max-width: 420px;
 .blog-tag{color:#174B50;border-color:rgba(23,75,80,.4);}
 .blog-arrow{background:#F5F1E8;border-color:rgba(39,43,43,.28);color:#272B2B;}
 .blog-arrow:disabled:hover{background:#F5F1E8;border-color:rgba(39,43,43,.28);color:#272B2B;}
+
+/* ---------- Journal hero spacing ----------
+   The fixed header is 75px tall, so the article hero needs more
+   room at the top for the tag pill to clear it. */
+.journal-hero{padding-top:132px !important;padding-bottom:84px !important;}
+@media (max-width:950px){.journal-hero{padding-top:118px !important;padding-bottom:70px !important;}}
+@media (max-width:650px){.journal-hero{padding-top:104px !important;padding-bottom:60px !important;}}
