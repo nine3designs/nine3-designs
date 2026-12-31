@@ -3426,3 +3426,42 @@ main section.trusted .trusted-copy p{max-width: 420px;
     color:rgba(245,241,232,.72);
     font-size:.9rem;
     line-height:1.8;}
+
+/* ==========================================================
+   Readability pass
+   Mist is a light accent, so it stays on dark teal surfaces.
+   Accents that sit on ivory or cream use teal instead.
+========================================================== */
+
+/* Header: main.js writes an inline background when scrolling,
+   so the new colour needs !important to win */
+.site-header{background:#174B50 !important;}
+.site-header.is-scrolled{background:rgba(18,58,62,.95) !important;box-shadow:0 12px 35px rgba(9,26,28,.22) !important;}
+
+/* Article header */
+.journal-tag{color:#174B50;border-color:rgba(23,75,80,.4);background:rgba(23,75,80,.05);}
+.journal-meta{color:rgba(23,75,80,.68);}
+.journal-hero-media{border-color:rgba(23,75,80,.16);}
+
+/* Article body */
+.journal-body li::marker{color:#174B50;}
+.journal-body blockquote{border-left-color:#174B50;background:rgba(23,75,80,.05);color:#272B2B;}
+.journal-body a{color:#174B50;text-decoration:underline;text-decoration-color:rgba(23,75,80,.35);text-underline-offset:3px;}
+.journal-body a:hover{color:#0F3B40;text-decoration-color:#0F3B40;}
+
+/* Journal navigation */
+.journal-endnav{border-top-color:rgba(23,75,80,.15);}
+.journal-back:hover,.journal-back:focus-visible,
+.journal-nextprev a:hover,.journal-nextprev a:focus-visible{color:#0F3B40;}
+
+/* Eyebrow labels: teal on light sections, mist stays on the dark bands */
+.section-label{color:#174B50 !important;}
+.faq-section .section-label,
+.cost-cta .section-label,
+.footer-v2 .section-label,
+.site-footer .section-label{color:#B3C2C3 !important;}
+
+/* Blog index */
+.blog-tag{color:#174B50;border-color:rgba(23,75,80,.4);}
+.blog-arrow{background:#F5F1E8;border-color:rgba(39,43,43,.28);color:#272B2B;}
+.blog-arrow:disabled:hover{background:#F5F1E8;border-color:rgba(39,43,43,.28);color:#272B2B;}
